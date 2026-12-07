@@ -7,14 +7,25 @@ import { formatDate } from '@/lib/format';
 import LikeButton from './like-icon';
 import { togglePostLikeStatus } from '@/actions/posts';
 
+function imageLoader(config) {
+  const urlStart = config.src.split('upload/')[0];
+  const urlEnd = config.src.split('upload/')[1];
+  const transformations = `w_200,q_${config.quality}`;
+
+  return `${urlStart}upload/${transformations}/${urlEnd}`;
+}
+
 function Post({ post, action }) {
   return (
     <article className="post">
       <div className="post-image">
         <Image 
-          fill
+          height={120}
+          width={200}
+          loader={imageLoader}
           src={post.image} 
           alt={post.title} 
+          quality={50}
         />
       </div>
       <div className="post-content">
