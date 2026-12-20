@@ -5,7 +5,7 @@ import AddressIcon from '../icons/address-icon';
 import ArrowRightIcon from '../icons/arrow-right-icon';
 
 function EventItem(props) {
-    const { title, image, date, location, id } = props;
+    const { title, image, date, address, id } = props;
 
     const humanReadableDate = new Date(date).toLocaleDateString('en-US', {
         day: 'numeric',
@@ -13,7 +13,7 @@ function EventItem(props) {
         year: 'numeric'
     });
 
-    const formattedAddress = location.replace(', ', '\n');
+    const formattedAddress = address.replace(', ', '\n');
 
     const exploreLink = `/events/${id}`;
 
